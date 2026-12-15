@@ -1,21 +1,22 @@
-# Portfolio · Tư tưởng Hồ Chí Minh
+# Tư tưởng Hồ Chí Minh · Chuyên san học tập
 
-Trang web portfolio học phần Tư tưởng Hồ Chí Minh, viết bằng HTML/CSS/JS thuần, không cần cài đặt.
+Trang web dàn trang theo phong cách một tờ báo, dành cho học phần Tư tưởng Hồ Chí Minh. Viết bằng HTML/CSS/JS thuần, không cần cài đặt.
 
 ## Xem trang
-Mở trực tiếp file `index.html` bằng trình duyệt.
+Mở trực tiếp file `index.html` bằng trình duyệt, hoặc chạy `python3 -m http.server 8000` rồi vào http://localhost:8000.
 
 ## Điền nội dung
 Mọi nội dung nằm trong **`js/content.js`**:
 
 | Mục | Khóa trong file |
 |---|---|
+| Số báo, nơi phát hành | `issue` |
 | Thông tin sinh viên, ảnh đại diện | `student` |
-| Lời mở đầu | `intro` |
+| Bài xã luận (trang nhất) | `intro` |
 | Tóm tắt / Bài thu hoạch / Liên hệ thực tiễn của 6 chương | `chapters[i].summary`, `.essay`, `.practice` |
 | Dòng thời gian | `timeline` |
 | Lời dạy | `quotes` |
-| Dự án (ảnh bìa, đường dẫn) | `projects` |
+| Phóng sự ảnh (ảnh, đường dẫn, nguồn ảnh) | `projects` |
 | Suy ngẫm và 3 bài học | `reflection` |
 | Tài liệu tham khảo | `references` |
 

@@ -1,12 +1,19 @@
 /* =========================================================================
-   NỘI DUNG PORTFOLIO — BẠN CHỈ CẦN SỬA FILE NÀY
+   NỘI DUNG SỐ BÁO — BẠN CHỈ CẦN SỬA FILE NÀY
    -------------------------------------------------------------------------
    • Ô nào để trống ('') sẽ hiện ô gợi ý "✎ Điền ..." trên trang web.
    • Đoạn văn dài: viết trong dấu `...` (backtick), cách đoạn bằng 1 dòng trống.
    • Có thể dùng thẻ HTML đơn giản như <b>, <i>, <br>, <a href="...">.
    ========================================================================= */
 
-window.PORTFOLIO = {
+window.NOI_DUNG = {
+  /* ---------- Thông tin số báo ---------- */
+  issue: {
+    number: '01',               // Số báo
+    place: 'Hà Nội',            // Nơi "phát hành"
+    tagline: 'Chuyên san học tập'
+  },
+
   /* ---------- Thông tin sinh viên ---------- */
   student: {
     name: '',        // Họ và tên
@@ -19,6 +26,7 @@ window.PORTFOLIO = {
   },
 
   /* ---------- Lời mở đầu ---------- */
+  // Bài xã luận ở trang nhất
   intro: ``,
 
   /* ---------- 6 chương của học phần ----------
@@ -100,12 +108,12 @@ window.PORTFOLIO = {
     { text: 'Non sông Việt Nam có trở nên tươi đẹp hay không, dân tộc Việt Nam có bước tới đài vinh quang để sánh vai với các cường quốc năm châu được hay không, chính là nhờ một phần lớn ở công học tập của các em.', source: 'Thư gửi các học sinh, 9/1945' }
   ],
 
-  /* ---------- Dự án / Hoạt động ----------
-     image: đường dẫn ảnh bìa (tùy chọn) · link: đường dẫn tới slide/video (tùy chọn) */
+  /* ---------- Phóng sự ảnh: dự án / hoạt động ----------
+     image: ảnh (tùy chọn) · link: đường dẫn slide/video (tùy chọn) · credit: nguồn ảnh */
   projects: [
-    { title: 'Thuyết trình nhóm', type: 'Slide', desc: '', image: '', link: '' },
-    { title: 'Video / Phóng sự', type: 'Video', desc: '', image: '', link: '' },
-    { title: 'Hoạt động trải nghiệm', type: 'Hình ảnh', desc: '', image: '', link: '' }
+    { title: 'Thuyết trình nhóm', type: 'Slide', desc: '', image: '', link: '', credit: '' },
+    { title: 'Video / Phóng sự', type: 'Video', desc: '', image: '', link: '', credit: '' },
+    { title: 'Hoạt động trải nghiệm', type: 'Hình ảnh', desc: '', image: '', link: '', credit: '' }
   ],
 
   /* ---------- Suy ngẫm cá nhân ---------- */

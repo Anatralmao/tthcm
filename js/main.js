@@ -1,11 +1,11 @@
 /* =========================================================================
-   Portfolio · Tư tưởng Hồ Chí Minh — tương tác & hiệu ứng
+   Tư tưởng Hồ Chí Minh · Chuyên san học tập — tương tác & hiệu ứng
    (Nội dung nằm trong js/content.js, không cần sửa file này)
    ========================================================================= */
 (() => {
   'use strict';
 
-  const D = window.PORTFOLIO || {};
+  const D = window.NOI_DUNG || {};
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -26,49 +26,79 @@
     return ok.length ? ok.map(p => `<p>${p}</p>`).join('') : ph(label, true);
   };
   const get = path => path.split('.').reduce((o, k) => (o == null ? o : o[k]), D);
+  const issue = Object.assign({ number: '01', place: '', tagline: 'Chuyên san học tập' }, D.issue);
+  const STAR = '<svg><use href="#star"/></svg>';
 
   $$('[data-field]').forEach(el => { el.innerHTML = field(get(el.dataset.field), el.dataset.ph); });
   $$('[data-paras]').forEach(el => { el.innerHTML = paras(get(el.dataset.paras), el.dataset.ph); });
+  $$('[data-issue]').forEach(el => { el.textContent = issue[el.dataset.issue] || ''; });
+
+  // Ngày tháng kiểu báo
+  const now = new Date();
+  const thu = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'][now.getDay()];
+  const ngay = `${thu}, ngày ${now.getDate()} tháng ${now.getMonth() + 1} năm ${now.getFullYear()}`;
+  $('#today').textContent = ngay;
+  $('#bylineDate').textContent = (issue.place ? issue.place + ', ' : '') + `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
 
   if (D.student && has(D.student.avatar)) {
-    $('#avatar').innerHTML = `<img src="${D.student.avatar}" alt="Ảnh sinh viên">`;
+    $('#avatar').innerHTML = `<img src="${D.student.avatar}" alt="Ảnh tác giả">`;
   }
 
-  // Chương
   const chapters = D.chapters || [];
-  $('#chaptersGrid').innerHTML = chapters.map((c, i) => {
+  const timeline = D.timeline || [];
+  const quotes = D.quotes || [];
+  $('#earChapters').textContent = chapters.length;
+  $('#earEvents').textContent = timeline.length;
+  $('#earQuotes').textContent = quotes.length;
+
+  // Mục lục
+  const tocRow = (href, text, pg, extra = '') =>
+    `<a href="${href}" ${extra}><span>${text}</span><span class="dots"></span><span class="pg">tr. ${pg}</span></a>`;
+  $('#toc').innerHTML = [
+    `<li>${tocRow('#trang-nhat', 'Xã luận', 1)}</li>`,
+    `<li>${tocRow('#chuyen-de', 'Chuyên đề', 2)}</li>`,
+    ...chapters.map((c, i) => `<li class="sub">${tocRow('#chuyen-de', `Chương ${c.num}`, 2, `data-open="${i}"`)}</li>`),
+    `<li>${tocRow('#bien-nien', 'Biên niên', 3)}</li>`,
+    `<li>${tocRow('#loi-bac', 'Lời Bác dạy', 4)}</li>`,
+    `<li>${tocRow('#phong-su', 'Phóng sự ảnh', 5)}</li>`,
+    `<li>${tocRow('#suy-ngam', 'Góc suy ngẫm', 6)}</li>`,
+    `<li>${tocRow('#tu-lieu', 'Tư liệu', 7)}</li>`
+  ].join('');
+
+  // Dải tin chạy (nhân đôi để chạy liền mạch)
+  const tick = quotes.map(q => `<span class="ticker-item">${STAR}“${q.text}”</span>`).join('');
+  $('#ticker').innerHTML = tick + tick;
+
+  // Chuyên đề
+  $('#chapters').innerHTML = chapters.map((c, i) => {
     const done = [c.summary, c.essay, c.practice].filter(has).length;
+    const extra = i === 0 ? `<div class="lead-extra">Gồm 3 phần: Tóm tắt kiến thức · Bài thu hoạch · Liên hệ thực tiễn</div>` : '';
     return `
-    <div data-reveal style="--d:${(i % 3) * 110}ms">
-      <article class="chapter-card" data-tilt data-index="${i}" data-cursor-label="Mở" tabindex="0" role="button" aria-label="Mở chương ${i + 1}">
+      <article class="chapter" data-spot data-index="${i}" data-cursor-label="Đọc" tabindex="0" role="button" aria-label="Đọc chuyên đề ${c.num}" data-reveal style="--d:${(i % 3) * 90}ms">
         <span class="num">${c.num}</span>
-        <span class="label">Chương ${i + 1}</span>
-        <h3>${c.title}</h3>
+        <span class="kicker">Chuyên đề ${c.num}</span>
+        <h3><span>${c.title}</span></h3>
         <p>${c.desc}</p>
+        ${extra}
         <div class="card-foot">
           <span class="meter"><i style="--w:${done / 3 * 100}%"></i></span>
           <span class="meter-text">${done}/3 mục</span>
-          <span class="more">Mở bài làm <i>→</i></span>
+          <span class="more">Đọc toàn văn <i>→</i></span>
         </div>
-      </article>
-    </div>`;
+      </article>`;
   }).join('');
 
-  // Dòng thời gian
-  $('#tlItems').innerHTML = (D.timeline || []).map(t => `
-    <div class="tl-item">
-      <div data-reveal>
-        <div class="tl-card" data-spot>
-          <div class="tl-year">${t.year}</div>
-          <span class="tl-date">${t.date}</span>
-          <h4>${t.title}</h4>
-          <p>${t.text}</p>
-        </div>
-      </div>
+  // Biên niên
+  $('#tlTrack').innerHTML = timeline.map(t => `
+    <div class="tl-item" data-spot>
+      <span class="tl-pin"></span>
+      <div class="tl-year">${t.year}</div>
+      <span class="tl-date">${t.date}</span>
+      <h4>${t.title}</h4>
+      <p>${t.text}</p>
     </div>`).join('');
 
-  // Lời dạy
-  const quotes = D.quotes || [];
+  // Lời Bác
   $('#quoteTrack').innerHTML = quotes.map((q, i) => {
     let n = 0;
     const words = q.text.split(' ').map(w => `<span class="w" style="--i:${n++}">${w}</span>`).join(' ');
@@ -76,34 +106,35 @@
   }).join('');
   $('#qDots').innerHTML = quotes.map((_, i) => `<button class="${i === 0 ? 'active' : ''}" aria-label="Câu ${i + 1}"></button>`).join('');
 
-  // Dự án
-  $('#projectsGrid').innerHTML = (D.projects || []).map((p, i) => {
+  // Phóng sự ảnh
+  $('#photos').innerHTML = (D.projects || []).map((p, i) => {
     const media = has(p.image)
       ? `<img src="${p.image}" alt="${p.title}">`
-      : `<div class="media-ph"><svg><use href="#star"/></svg><span>Ảnh bìa sẽ đặt ở đây</span></div>`;
+      : `<div class="media-ph">${STAR}<span>Ảnh sẽ đặt ở đây</span></div>`;
     const tag = has(p.link) ? 'a' : 'div';
     const attrs = has(p.link) ? `href="${p.link}" target="_blank" rel="noopener"` : 'tabindex="0"';
     return `
-    <div data-reveal style="--d:${i * 120}ms">
-      <${tag} class="project-card" data-tilt data-cursor-label="Xem" ${attrs}>
-        <div class="media">${media}</div>
-        <div class="overlay">
+      <${tag} class="photo-fig" ${attrs} data-reveal style="--d:${i * 120}ms">
+        <div class="photo" data-tilt data-cursor-label="Xem">
           <span class="p-type">${p.type}</span>
-          <h3>${p.title}</h3>
-          <p>${field(p.desc, 'mô tả dự án, vai trò của bạn và kết quả đạt được')}</p>
+          <div class="media">${media}</div>
+          <div class="overlay"><p>${field(p.desc, 'mô tả, vai trò của bạn và kết quả đạt được')}</p></div>
         </div>
-      </${tag}>
-    </div>`;
+        <figcaption>
+          <h3>${p.title}</h3>
+          <p class="credit">Ảnh: ${field(p.credit, 'nguồn ảnh')}</p>
+        </figcaption>
+      </${tag}>`;
   }).join('');
 
-  // Bài học
+  // Ba điều đọng lại
   const lessons = (D.reflection && D.reflection.lessons) || ['', '', ''];
-  $('#lessons').innerHTML = lessons.map((l, i) => `
-    <div data-reveal style="--d:${i * 120}ms"><div class="lesson"><b>${i + 1}</b><p>${field(l, `bài học thứ ${i + 1}`)}</p></div></div>`).join('');
+  $('#lessons').innerHTML = lessons.map((l, i) =>
+    `<div class="lesson" data-reveal style="--d:${i * 120}ms"><b>${i + 1}</b><p>${field(l, `bài học thứ ${i + 1}`)}</p></div>`).join('');
 
-  // Tài liệu
-  $('#refs').innerHTML = (D.references || []).map((r, i) => `<li data-reveal style="--d:${i * 80}ms">${r}</li>`).join('')
-    + `<li data-reveal>${ph('thêm tài liệu tham khảo khác (nếu có)')}</li>`;
+  // Tư liệu
+  $('#refs').innerHTML = (D.references || []).map(r => `<li data-reveal>${r}</li>`).join('')
+    + `<li data-reveal>${ph('thêm tư liệu tham khảo khác (nếu có)')}</li>`;
 
   /* ---------------------------------------------------------------------
      2. HOA VĂN TRỐNG ĐỒNG (SVG)
@@ -111,7 +142,6 @@
   function drumSVG() {
     const C = (r, w = 2) => `<circle r="${r}" fill="none" stroke="currentColor" stroke-width="${w}"/>`;
     let s = '';
-    // Ngôi sao 14 cánh ở tâm
     const pts = [];
     for (let i = 0; i < 28; i++) {
       const r = i % 2 ? 34 : 150, a = (i / 28) * Math.PI * 2 - Math.PI / 2;
@@ -119,26 +149,21 @@
     }
     s += `<polygon points="${pts.join(' ')}" fill="currentColor" opacity=".9"/>`;
     s += C(165) + C(175, 1);
-    // Vòng chấm
     for (let i = 0; i < 40; i++) {
       const a = i / 40 * Math.PI * 2;
       s += `<circle cx="${(Math.cos(a) * 200).toFixed(1)}" cy="${(Math.sin(a) * 200).toFixed(1)}" r="6" fill="currentColor"/>`;
     }
     s += C(225, 1) + C(235);
-    // Vạch răng cưa
     for (let i = 0; i < 140; i++) {
       const a = i / 140 * Math.PI * 2, c = Math.cos(a), si = Math.sin(a), b = (i % 2 ? 4 : 0);
       s += `<line x1="${(c * 245).toFixed(1)}" y1="${(si * 245).toFixed(1)}" x2="${(c * (290 - b)).toFixed(1)}" y2="${(si * (290 - b)).toFixed(1)}" stroke="currentColor" stroke-width="2"/>`;
     }
     s += C(300) + C(310, 1);
-    // Chim Lạc bay quanh
     const bird = 'M-34,6 C-20,-2 -8,-4 2,-2 L18,-24 C22,-12 20,-4 14,2 L34,4 C22,10 8,12 -6,10 C-16,12 -26,10 -34,6Z';
     for (let i = 0; i < 16; i++) {
-      const deg = i / 16 * 360;
-      s += `<g transform="rotate(${deg}) translate(0,-347) rotate(90)"><path d="${bird}" fill="currentColor"/></g>`;
+      s += `<g transform="rotate(${i / 16 * 360}) translate(0,-347) rotate(90)"><path d="${bird}" fill="currentColor"/></g>`;
     }
     s += C(385) + C(395, 1);
-    // Vòng tròn tiếp tuyến
     for (let i = 0; i < 44; i++) {
       const a = i / 44 * Math.PI * 2, x = (Math.cos(a) * 432).toFixed(1), y = (Math.sin(a) * 432).toFixed(1);
       s += `<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="${x}" cy="${y}" r="5" fill="currentColor"/>`;
@@ -150,7 +175,7 @@
   ['#drum', '#tlBg', '#revealLayer'].forEach(sel => { const el = $(sel); if (el) el.innerHTML = drum; });
 
   /* ---------------------------------------------------------------------
-     3. MÀN MỞ ĐẦU + TIÊU ĐỀ TÁCH CHỮ
+     3. MÀN MỞ ĐẦU + TÊN BÁO TÁCH CHỮ
      --------------------------------------------------------------------- */
   let ci = 0;
   $$('.split').forEach(el => {
@@ -159,20 +184,19 @@
     ).join('');
   });
 
-  const loader = $('#loader');
   let started = false;
   const start = () => {
     if (started) return; started = true;
-    loader.classList.add('done');
+    $('#loader').classList.add('done');
     setTimeout(() => body.classList.add('ready'), 250);
-    setTimeout(() => $('#heroTitle').classList.add('settled'), 250 + 300 + ci * 45 + 900);
-    setTimeout(typeLoop, 1400);
+    setTimeout(() => $('#mastTitle').classList.add('settled'), 250 + 200 + ci * 40 + 900);
+    setTimeout(typeLoop, 1200);
   };
-  addEventListener('load', () => setTimeout(start, reduceMotion ? 0 : 700));
-  setTimeout(start, 3000);
+  addEventListener('load', () => setTimeout(start, reduceMotion ? 0 : 1300));
+  setTimeout(start, 3200);
 
   /* ---------------------------------------------------------------------
-     4. CHỮ GÕ TRONG HERO
+     4. CHỮ GÕ TRÊN ẢNH TRANG NHẤT
      --------------------------------------------------------------------- */
   const heroLines = [
     'Không có gì quý hơn độc lập, tự do.',
@@ -183,8 +207,8 @@
   const typed = $('#typed');
   let li = 0;
   function typeLoop() {
-    const line = [...heroLines[li]];
     if (reduceMotion) { typed.textContent = heroLines[0]; return; }
+    const line = [...heroLines[li]];
     let i = 0;
     const type = () => {
       typed.textContent = line.slice(0, ++i).join('');
@@ -202,14 +226,14 @@
   /* ---------------------------------------------------------------------
      5. CON TRỎ TÙY CHỈNH
      --------------------------------------------------------------------- */
-  const mouse = { x: innerWidth / 2, y: innerHeight / 2, moved: false };
+  const mouse = { x: innerWidth / 2, y: innerHeight / 2 };
   const dot = $('#cursorDot'), ring = $('#cursorRing'), ringLabel = ring.querySelector('span');
 
   if (finePointer) {
     body.classList.add('custom-cursor');
     let rx = mouse.x, ry = mouse.y, scale = 1, targetScale = 1;
     addEventListener('mousemove', e => {
-      mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = true;
+      mouse.x = e.clientX; mouse.y = e.clientY;
       dot.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0)`;
       body.classList.remove('cursor-hidden');
     }, { passive: true });
@@ -218,7 +242,7 @@
     addEventListener('mouseup', () => { targetScale = 1; });
 
     document.addEventListener('mouseover', e => {
-      const t = e.target.closest('[data-cursor-label], a, button, [data-tilt], .hero-info > div, .lesson, .refs li, .tl-card');
+      const t = e.target.closest('[data-cursor-label], a, button, [data-tilt], .ear, .lesson, .refs li, .figures div');
       body.classList.remove('cursor-hover', 'cursor-label');
       if (!t) return;
       if (t.dataset.cursorLabel) { ringLabel.textContent = t.dataset.cursorLabel; body.classList.add('cursor-label'); }
@@ -234,10 +258,11 @@
   }
 
   /* ---------------------------------------------------------------------
-     6. LỚP HIỆU ỨNG: VỆT SAO THEO CHUỘT + BÙNG SAO KHI NHẤP
+     6. VỆT SAO THEO CHUỘT + BÙNG SAO KHI NHẤP
      --------------------------------------------------------------------- */
   const fx = $('#fx'), fxc = fx.getContext('2d');
-  let dpr = Math.min(devicePixelRatio || 1, 2), sparks = [];
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  let sparks = [];
   const sizeFx = () => { fx.width = innerWidth * dpr; fx.height = innerHeight * dpr; fxc.setTransform(dpr, 0, 0, dpr, 0, 0); };
   sizeFx(); addEventListener('resize', sizeFx);
 
@@ -256,10 +281,9 @@
       r: burst ? 3 + Math.random() * 5 : 1.5 + Math.random() * 2.5,
       rot: Math.random() * 6, vr: (Math.random() - .5) * .2,
       life: 1, decay: burst ? .015 + Math.random() * .015 : .025 + Math.random() * .02,
-      hue: Math.random() < .25 ? '#fff3c4' : (Math.random() < .5 ? '#f0d27a' : '#d4a73a')
+      hue: ['#d4a73a', '#f0d27a', '#c0392b', '#a52222'][Math.floor(Math.random() * (burst ? 4 : 2))]
     });
   };
-
   if (!reduceMotion) {
     let lx = 0, ly = 0;
     addEventListener('mousemove', e => {
@@ -282,54 +306,50 @@
   }
 
   /* ---------------------------------------------------------------------
-     7. HERO: BỤI VÀNG TƯƠNG TÁC + THỊ SAI
+     7. ẢNH TRANG NHẤT: BỤI VÀNG TƯƠNG TÁC + THỊ SAI
      --------------------------------------------------------------------- */
-  const hero = $('#home'), hc = $('#heroCanvas'), hctx = hc.getContext('2d');
-  let hw, hh, dust = [], heroVisible = true;
+  const fig = $('#leadFig'), hc = $('#heroCanvas'), hctx = hc.getContext('2d');
+  let hw = 0, hh = 0, dust = [], figVisible = true;
   const hm = { x: -9999, y: -9999 };
   function sizeHero() {
-    const r = hero.getBoundingClientRect();
-    hw = r.width; hh = r.height;
+    hw = fig.clientWidth; hh = fig.clientHeight;
     hc.width = hw * dpr; hc.height = hh * dpr; hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(clamp(hw * hh / 14000, 40, 120));
+    const n = Math.round(clamp(hw * hh / 5000, 30, 110));
     dust = Array.from({ length: n }, () => ({
       x: Math.random() * hw, y: Math.random() * hh,
       vx: (Math.random() - .5) * .25, vy: -.15 - Math.random() * .35,
-      r: .6 + Math.random() * 2.2, a: .25 + Math.random() * .6, tw: Math.random() * 6
+      r: .6 + Math.random() * 2, a: .3 + Math.random() * .6, tw: Math.random() * 6
     }));
   }
-  sizeHero(); addEventListener('resize', sizeHero);
+  sizeHero();
+  new ResizeObserver(sizeHero).observe(fig);
 
-  hero.addEventListener('mousemove', e => {
-    const r = hero.getBoundingClientRect();
+  fig.addEventListener('mousemove', e => {
+    const r = fig.getBoundingClientRect();
     hm.x = e.clientX - r.left; hm.y = e.clientY - r.top;
     if (reduceMotion) return;
     const nx = hm.x / r.width - .5, ny = hm.y / r.height - .5;
-    $('#heroContent').style.transform = `translate3d(${nx * -18}px, ${ny * -14}px, 0)`;
-    $('#drum').style.transform = `translate3d(${nx * 40}px, ${ny * 30}px, 0) rotate(${nx * 12}deg)`;
+    $('#drum').style.transform = `translate3d(${nx * 30}px, ${ny * 22}px, 0) rotate(${nx * 14}deg)`;
   });
-  hero.addEventListener('mouseleave', () => {
-    hm.x = hm.y = -9999;
-    $('#heroContent').style.transform = '';
-    $('#drum').style.transform = '';
-  });
-  new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; }).observe(hero);
+  fig.addEventListener('mouseleave', () => { hm.x = hm.y = -9999; $('#drum').style.transform = ''; });
+  new IntersectionObserver(([en]) => { figVisible = en.isIntersecting; }).observe(fig);
 
   (function heroLoop(t) {
     requestAnimationFrame(heroLoop);
-    if (!heroVisible) return;
+    if (!figVisible) return;
     hctx.clearRect(0, 0, hw, hh);
     const near = [];
     for (const p of dust) {
       const dx = p.x - hm.x, dy = p.y - hm.y, d = Math.hypot(dx, dy);
-      if (d < 140 && d > 0) {
-        const f = (140 - d) / 140;
+      if (d < 120 && d > 0) {
+        const f = (120 - d) / 120;
         p.vx += dx / d * f * .6; p.vy += dy / d * f * .6;
         near.push([p, d]);
       }
       p.vx *= .96; p.vy = lerp(p.vy, -.25, .02);
       if (!reduceMotion) { p.x += p.vx; p.y += p.vy; }
       if (p.y < -10) { p.y = hh + 10; p.x = Math.random() * hw; }
+      if (p.y > hh + 12) p.y = -8;
       if (p.x < -10) p.x = hw + 10; else if (p.x > hw + 10) p.x = -10;
       const tw = .6 + Math.sin((t || 0) / 600 + p.tw) * .4;
       hctx.beginPath();
@@ -337,16 +357,15 @@
       hctx.fillStyle = `rgba(240,210,122,${p.a * tw})`;
       hctx.fill();
     }
-    // Sợi chỉ vàng nối chuột với các hạt gần
     for (const [p, d] of near) {
       hctx.beginPath(); hctx.moveTo(hm.x, hm.y); hctx.lineTo(p.x, p.y);
-      hctx.strokeStyle = `rgba(240,210,122,${(1 - d / 140) * .45})`;
+      hctx.strokeStyle = `rgba(240,210,122,${(1 - d / 120) * .45})`;
       hctx.lineWidth = .8; hctx.stroke();
     }
   })();
 
   /* ---------------------------------------------------------------------
-     8. THẺ NGHIÊNG 3D + ĐÈN RỌI THEO CHUỘT
+     8. NGHIÊNG 3D + ĐÈN RỌI THEO CHUỘT
      --------------------------------------------------------------------- */
   function spot(el, e) {
     const r = el.getBoundingClientRect();
@@ -359,7 +378,7 @@
     el.addEventListener('pointermove', e => {
       const [x, y] = spot(el, e);
       if (!reduceMotion && e.pointerType === 'mouse') {
-        el.style.transform = `perspective(900px) rotateX(${(.5 - y) * 12}deg) rotateY(${(x - .5) * 14}deg) translateY(-6px)`;
+        el.style.transform = `perspective(900px) rotateX(${(.5 - y) * 10}deg) rotateY(${(x - .5) * 12}deg)`;
       }
     });
     el.addEventListener('pointerleave', () => { el.style.transform = ''; });
@@ -374,48 +393,48 @@
       b.addEventListener('mousemove', e => {
         const r = b.getBoundingClientRect();
         const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
-        b.style.transform = `translate(${x * .35}px, ${y * .45}px)`;
+        b.style.transform = `translate(${x * .3}px, ${y * .4}px)`;
       });
       b.addEventListener('mouseleave', () => { b.style.transform = ''; });
     });
   }
 
   /* ---------------------------------------------------------------------
-     10. CUỘN: TIẾN TRÌNH, MENU, DÒNG THỜI GIAN
+     10. CUỘN: TIẾN TRÌNH, CHUYÊN MỤC DÍNH, MỤC ĐANG XEM
      --------------------------------------------------------------------- */
-  const nav = $('#nav'), bar = $('#progress'), tl = $('#tl'), tlFill = $('.tl-fill'), tlItems = $$('.tl-item');
+  const nav = $('#secnav'), bar = $('#progress');
   let ticking = false;
   function onScroll() {
     ticking = false;
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-    nav.classList.toggle('scrolled', scrollY > 40);
-    const r = tl.getBoundingClientRect(), mark = innerHeight * .6;
-    tlFill.style.setProperty('--p', clamp((mark - r.top) / r.height, 0, 1));
-    tlItems.forEach(it => it.classList.toggle('lit', it.getBoundingClientRect().top + 30 < mark));
+    nav.classList.toggle('stuck', nav.getBoundingClientRect().top <= 0 && scrollY > 100);
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  // Mục đang xem
-  const links = $$('.nav-links a');
+  const links = $$('#navLinks a');
   const secObs = new IntersectionObserver(entries => {
     entries.forEach(en => {
-      if (en.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${en.target.id}`));
+      if (!en.isIntersecting) return;
+      links.forEach(a => {
+        const on = a.getAttribute('href') === `#${en.target.id}`;
+        a.classList.toggle('active', on);
+        if (on) {
+          const ul = a.closest('ul'), ar = a.getBoundingClientRect(), ur = ul.getBoundingClientRect();
+          ul.scrollLeft += (ar.left - ur.left) - (ur.width - ar.width) / 2;
+        }
+      });
     });
-  }, { rootMargin: '-45% 0px -50% 0px' });
+  }, { rootMargin: '-40% 0px -55% 0px' });
   $$('section[id]').forEach(s => secObs.observe(s));
-
-  // Menu di động
-  $('#burger').addEventListener('click', () => { nav.classList.toggle('open'); body.classList.toggle('no-scroll', nav.classList.contains('open')); });
-  links.forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); body.classList.remove('no-scroll'); }));
 
   /* ---------------------------------------------------------------------
      11. HIỆN DẦN KHI CUỘN + ĐẾM SỐ
      --------------------------------------------------------------------- */
   const revObs = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); revObs.unobserve(en.target); } });
-  }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: .1, rootMargin: '0px 0px -40px 0px' });
   $$('[data-reveal]').forEach(el => revObs.observe(el));
 
   const countObs = new IntersectionObserver(entries => {
@@ -423,8 +442,8 @@
       if (!en.isIntersecting) return;
       countObs.unobserve(en.target);
       const el = en.target, to = +el.dataset.to, dur = reduceMotion ? 1 : 1800, t0 = performance.now();
-      (function step(now) {
-        const k = clamp((now - t0) / dur, 0, 1);
+      (function step(nowT) {
+        const k = clamp((nowT - t0) / dur, 0, 1);
         el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
         if (k < 1) requestAnimationFrame(step);
       })(t0);
@@ -433,7 +452,44 @@
   $$('.count').forEach(el => countObs.observe(el));
 
   /* ---------------------------------------------------------------------
-     12. TRÌNH CHIẾU LỜI DẠY (bấm, kéo, tự chạy)
+     12. BIÊN NIÊN: KÉO NGANG, NÚT, THANH TIẾN TRÌNH
+     --------------------------------------------------------------------- */
+  const track = $('#tlTrack'), tlBar = $('#tlBar'), tlItems = $$('.tl-item', track);
+  const updateTl = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    tlBar.style.setProperty('--p', max > 0 ? track.scrollLeft / max : 1);
+    const r = track.getBoundingClientRect();
+    tlItems.forEach(it => {
+      const b = it.getBoundingClientRect();
+      it.classList.toggle('lit', b.left < r.right - b.width * .4 && b.right > r.left + b.width * .4);
+    });
+  };
+  track.addEventListener('scroll', () => requestAnimationFrame(updateTl), { passive: true });
+  addEventListener('resize', updateTl);
+  updateTl();
+  const step = () => (tlItems[0] ? tlItems[0].offsetWidth : 300) * 2;
+  $('#tlPrev').addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+  $('#tlNext').addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+
+  let drag = null;
+  track.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') return;
+    drag = { x: e.clientX, left: track.scrollLeft, moved: false };
+  });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 4) { drag.moved = true; track.classList.add('dragging'); }
+    track.scrollLeft = drag.left - dx;
+  });
+  addEventListener('pointerup', () => {
+    if (!drag) return;
+    drag = null;
+    track.classList.remove('dragging');
+  });
+
+  /* ---------------------------------------------------------------------
+     13. LỜI BÁC: BẤM, KÉO, TỰ CHẠY
      --------------------------------------------------------------------- */
   const slides = $$('.quote-slide'), dots = $$('#qDots button'), stage = $('#quoteStage');
   let qi = 0, qTimer;
@@ -450,11 +506,11 @@
   dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
   stage.addEventListener('mouseenter', () => clearInterval(qTimer));
   stage.addEventListener('mouseleave', restart);
-  let dragX = null;
-  stage.addEventListener('pointerdown', e => { dragX = e.clientX; });
+  let qx = null;
+  stage.addEventListener('pointerdown', e => { qx = e.clientX; });
   addEventListener('pointerup', e => {
-    if (dragX === null) return;
-    const dx = e.clientX - dragX; dragX = null;
+    if (qx === null) return;
+    const dx = e.clientX - qx; qx = null;
     if (Math.abs(dx) > 50) go(qi + (dx < 0 ? 1 : -1));
   });
   stage.addEventListener('mousemove', e => {
@@ -467,9 +523,9 @@
   restart();
 
   /* ---------------------------------------------------------------------
-     13. ĐÈN RỌI HOA VĂN Ở PHẦN SUY NGẪM
+     14. ĐÈN RỌI HOA VĂN Ở GÓC SUY NGẪM
      --------------------------------------------------------------------- */
-  const refl = $('#reflection');
+  const refl = $('#suy-ngam');
   refl.addEventListener('mousemove', e => {
     const r = refl.getBoundingClientRect();
     refl.style.setProperty('--mx', `${e.clientX - r.left}px`);
@@ -477,7 +533,7 @@
   });
 
   /* ---------------------------------------------------------------------
-     14. CỬA SỔ CHI TIẾT CHƯƠNG
+     15. TOÀN VĂN CHUYÊN ĐỀ
      --------------------------------------------------------------------- */
   const modal = $('#modal');
   const labels = {
@@ -490,7 +546,7 @@
     mi = (i + chapters.length) % chapters.length;
     const c = chapters[mi];
     $('#mNum').textContent = c.num;
-    $('#mLabel').textContent = `Chương ${mi + 1}`;
+    $('#mLabel').textContent = `Chuyên đề ${c.num}`;
     $('#mTitle').textContent = c.title;
     $$('.tab-panel', modal).forEach(p => { p.innerHTML = paras(c[p.dataset.panel], labels[p.dataset.panel]); });
     setTab('summary');
@@ -511,10 +567,11 @@
     body.classList.remove('cursor-hover', 'cursor-label');
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
-  $$('.chapter-card').forEach(card => {
+  $$('.chapter').forEach(card => {
     card.addEventListener('click', () => openModal(+card.dataset.index));
     card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(+card.dataset.index); } });
   });
+  $$('[data-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openModal(+a.dataset.open); }));
   $$('[data-close]', modal).forEach(el => el.addEventListener('click', closeModal));
   $$('.tab', modal).forEach(t => t.addEventListener('click', () => setTab(t.dataset.tab)));
   $('#mPrev').addEventListener('click', () => fill(mi - 1));

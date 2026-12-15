@@ -3,17 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio · Tư tưởng Hồ Chí Minh</title>
-  <meta name="description" content="Portfolio học phần Tư tưởng Hồ Chí Minh">
+  <title>Tư tưởng Hồ Chí Minh · Chuyên san học tập</title>
+  <meta name="description" content="Chuyên san học tập học phần Tư tưởng Hồ Chí Minh">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%238b1a1a'/><path fill='%23f0d27a' d='M12 3.5l2.47 5.6 6.08.53-4.62 4 1.39 5.95L12 16.4l-5.32 3.18 1.39-5.95-4.62-4 6.08-.53z'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="cursor-hidden">
 
-  <!-- Biểu tượng ngôi sao dùng chung -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.5l3.09 7.26 7.86.68-5.97 5.17 1.79 7.69L12 18.27l-6.77 4.03 1.79-7.69L1.05 9.44l7.86-.68z"/></symbol>
   </svg>
@@ -22,7 +21,9 @@
   <div class="loader" id="loader" aria-hidden="true">
     <div class="loader-inner">
       <svg class="loader-star"><use href="#star"/></svg>
-      <p>Tư tưởng Hồ Chí Minh</p>
+      <p class="loader-title">Tư tưởng Hồ Chí Minh</p>
+      <p class="loader-sub">Đang lên khuôn số báo…</p>
+      <div class="loader-bar"><i></i></div>
     </div>
   </div>
 
@@ -31,199 +32,228 @@
   <div class="cursor-ring" id="cursorRing"><span></span></div>
   <canvas id="fx" aria-hidden="true"></canvas>
 
-  <!-- Thanh điều hướng -->
-  <header class="nav" id="nav">
-    <a href="#home" class="brand"><svg><use href="#star"/></svg><span>TTHCM <em>Portfolio</em></span></a>
-    <nav>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Trang chủ</a></li>
-        <li><a href="#intro">Lời mở đầu</a></li>
-        <li><a href="#chapters">Học phần</a></li>
-        <li><a href="#timeline">Dòng thời gian</a></li>
-        <li><a href="#quotes">Lời dạy</a></li>
-        <li><a href="#projects">Dự án</a></li>
-        <li><a href="#reflection">Suy ngẫm</a></li>
-        <li><a href="#references">Tài liệu</a></li>
+  <div class="sheet">
+
+    <!-- ================= ĐẦU BÁO ================= -->
+    <header class="masthead" id="top">
+      <div class="topbar">
+        <span id="today"></span>
+        <span class="topbar-mid">Học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh</span>
+        <span>Số <b data-issue="number"></b></span>
+      </div>
+
+      <div class="mast">
+        <div class="ear">
+          <span class="ear-label">Số</span>
+          <b class="ear-big" data-issue="number"></b>
+          <span class="ear-small" data-issue="tagline"></span>
+          <span class="ear-small" data-field="student.semester" data-ph="Học kỳ"></span>
+        </div>
+        <div class="mast-center">
+          <svg class="mast-star"><use href="#star"/></svg>
+          <h1 class="mast-title split" id="mastTitle">Tư Tưởng Hồ Chí Minh</h1>
+          <p class="mast-tag">Chuyên san học tập học phần Tư tưởng Hồ Chí Minh</p>
+        </div>
+        <div class="ear">
+          <span class="ear-label">Trong số này</span>
+          <span class="ear-line"><b id="earChapters">6</b> chuyên đề</span>
+          <span class="ear-line"><b id="earEvents">11</b> mốc biên niên</span>
+          <span class="ear-line"><b id="earQuotes">5</b> lời Bác dạy</span>
+        </div>
+      </div>
+
+      <div class="rule-double"></div>
+      <div class="mast-meta">
+        <span>Người thực hiện: <b data-field="student.name" data-ph="Họ và tên"></b></span>
+        <span>Lớp: <b data-field="student.class" data-ph="Lớp"></b></span>
+        <span>Giảng viên: <b data-field="student.lecturer" data-ph="Giảng viên"></b></span>
+        <span>Trường: <b data-field="student.school" data-ph="Trường"></b></span>
+      </div>
+    </header>
+
+    <!-- ================= CHUYÊN MỤC ================= -->
+    <nav class="secnav" id="secnav">
+      <a href="#top" class="mini-brand"><svg><use href="#star"/></svg>Tư tưởng Hồ Chí Minh</a>
+      <ul id="navLinks">
+        <li><a href="#trang-nhat">Trang nhất</a></li>
+        <li><a href="#chuyen-de">Chuyên đề</a></li>
+        <li><a href="#bien-nien">Biên niên</a></li>
+        <li><a href="#loi-bac">Lời Bác</a></li>
+        <li><a href="#phong-su">Phóng sự ảnh</a></li>
+        <li><a href="#suy-ngam">Suy ngẫm</a></li>
+        <li><a href="#tu-lieu">Tư liệu</a></li>
       </ul>
     </nav>
-    <button class="burger" id="burger" aria-label="Mở menu"><span></span><span></span></button>
-  </header>
 
-  <!-- ================= HERO ================= -->
-  <section id="home" class="hero">
-    <canvas id="heroCanvas"></canvas>
-    <div class="drum" id="drum"></div>
-    <div class="hero-content" id="heroContent">
-      <p class="eyebrow"><span></span>Portfolio học phần<span></span></p>
-      <h1 class="hero-title" id="heroTitle">
-        <span class="line split">Tư tưởng</span>
-        <span class="line split gold">Hồ Chí Minh</span>
-      </h1>
-      <p class="hero-quote"><span id="typed"></span><i class="caret"></i></p>
-      <div class="hero-info">
-        <div><small>Sinh viên</small><b data-field="student.name" data-ph="Họ và tên"></b></div>
-        <div><small>Lớp</small><b data-field="student.class" data-ph="Lớp"></b></div>
-        <div><small>Giảng viên</small><b data-field="student.lecturer" data-ph="Giảng viên"></b></div>
-      </div>
-      <div class="hero-actions">
-        <a class="btn btn-gold magnetic" href="#chapters"><span>Khám phá học phần</span><i>→</i></a>
-        <a class="btn btn-ghost magnetic" href="#timeline"><span>Dòng thời gian</span></a>
-      </div>
+    <!-- Dải tin chạy -->
+    <div class="ticker" data-cursor-label="Dừng">
+      <span class="ticker-label"><i></i>Tiêu điểm</span>
+      <div class="ticker-viewport"><div class="ticker-track" id="ticker"></div></div>
     </div>
-    <a href="#intro" class="scroll-hint" aria-label="Cuộn xuống"><span class="mouse"><i></i></span>Cuộn xuống</a>
-  </section>
 
-  <!-- ================= LỜI MỞ ĐẦU ================= -->
-  <section id="intro" class="section paper">
-    <div class="container intro-grid">
-      <div data-reveal="left">
-        <div class="section-head left">
-          <span class="kicker">Lời mở đầu</span>
-          <h2>Hành trình học tập<br>và làm theo Bác</h2>
-          <div class="ornament"><i></i><svg><use href="#star"/></svg><i></i></div>
-        </div>
-        <div class="prose" data-paras="intro" data-ph="Viết lời mở đầu: lý do xây dựng portfolio, mục tiêu học tập, cảm nhận ban đầu về môn học…"></div>
-      </div>
-      <div data-reveal="right" style="--d:150ms">
-        <div class="id-card" data-tilt>
-          <div class="id-frame">
-            <div class="id-top">
-              <svg><use href="#star"/></svg>
-              <span>Thẻ sinh viên</span>
-            </div>
+    <!-- ================= TRANG NHẤT ================= -->
+    <section class="page" id="trang-nhat">
+      <div class="front">
+
+        <!-- Cột trái: mục lục + con số -->
+        <aside class="col col-left" data-reveal="left">
+          <h3 class="box-title">Trong số này</h3>
+          <ol class="toc" id="toc"></ol>
+
+          <h3 class="box-title">Con số</h3>
+          <div class="figures">
+            <div><b class="count" data-to="79">0</b><span>năm cuộc đời vì nước, vì dân</span></div>
+            <div><b class="count" data-to="30">0</b><span>năm bôn ba tìm đường cứu nước</span></div>
+            <div><b class="count" data-to="6">0</b><span>chương học phần</span></div>
+            <div><b class="count" data-to="15">0</b><span>tập Hồ Chí Minh Toàn tập</span></div>
+          </div>
+        </aside>
+
+        <!-- Cột giữa: bài xã luận -->
+        <article class="col col-main">
+          <span class="kicker" data-reveal>Xã luận</span>
+          <h2 class="headline" data-reveal style="--d:80ms">Hành trình học tập và làm theo tư tưởng Hồ Chí Minh</h2>
+          <p class="deck" data-reveal style="--d:160ms">Ghi chép của một sinh viên trong suốt học phần: từ những khái niệm đầu tiên đến bài học được vận dụng vào cuộc sống hôm nay.</p>
+          <p class="byline" data-reveal style="--d:200ms">
+            <span>Bài: <b data-field="student.name" data-ph="Họ và tên"></b></span>
+            <span id="bylineDate"></span>
+          </p>
+
+          <figure class="lead-fig" id="leadFig" data-reveal="zoom" data-cursor-label="Chạm">
+            <canvas id="heroCanvas"></canvas>
+            <div class="drum" id="drum"></div>
+            <div class="lead-quote"><span id="typed"></span><i class="caret"></i></div>
+          </figure>
+          <figcaption class="caption" data-reveal>Hoa văn trống đồng Đông Sơn, biểu tượng của nền văn hóa dân tộc. <em>Ảnh minh họa đồ họa.</em></figcaption>
+
+          <div class="article-cols prose" data-reveal data-paras="intro" data-ph="Viết bài xã luận mở đầu: lý do thực hiện số báo, mục tiêu học tập, cảm nhận ban đầu về môn học…"></div>
+        </article>
+
+        <!-- Cột phải: thẻ tác giả + lời Bác -->
+        <aside class="col col-right" data-reveal="right">
+          <h3 class="box-title">Tác giả</h3>
+          <div class="press-card" data-tilt>
+            <div class="pc-top"><svg><use href="#star"/></svg><span>Thẻ tác giả</span></div>
             <div class="avatar" id="avatar"><svg><use href="#star"/></svg></div>
-            <h3 data-field="student.name" data-ph="Họ và tên"></h3>
+            <h4 data-field="student.name" data-ph="Họ và tên"></h4>
             <dl>
               <dt>Mã SV</dt><dd data-field="student.id" data-ph="Mã sinh viên"></dd>
               <dt>Lớp</dt><dd data-field="student.class" data-ph="Lớp"></dd>
               <dt>Trường</dt><dd data-field="student.school" data-ph="Trường"></dd>
-              <dt>Giảng viên</dt><dd data-field="student.lecturer" data-ph="Giảng viên"></dd>
-              <dt>Học kỳ</dt><dd data-field="student.semester" data-ph="Học kỳ, năm học"></dd>
+              <dt>Học kỳ</dt><dd data-field="student.semester" data-ph="Học kỳ"></dd>
             </dl>
           </div>
+
+          <h3 class="box-title">Lời Bác</h3>
+          <blockquote class="side-quote">
+            <p>“Học để làm việc, làm người, làm cán bộ.”</p>
+          </blockquote>
+
+          <a href="#chuyen-de" class="btn btn-red magnetic">Đọc chuyên đề <i>→</i></a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= CHUYÊN ĐỀ ================= -->
+    <section class="page" id="chuyen-de">
+      <div class="folio"><span>Tư tưởng Hồ Chí Minh · Số <b data-issue="number"></b></span><span class="folio-sec">Chuyên đề</span><span>Trang 2</span></div>
+      <div class="sec-head" data-reveal><h2>Chuyên đề</h2></div>
+      <p class="sec-deck" data-reveal>Sáu chương, một hệ thống tư tưởng. Nhấp vào từng bài để đọc toàn văn.</p>
+      <div class="chapters" id="chapters"></div>
+    </section>
+
+    <!-- ================= BIÊN NIÊN ================= -->
+    <section class="page dark" id="bien-nien">
+      <div class="tl-bg" id="tlBg"></div>
+      <div class="folio"><span>Tư tưởng Hồ Chí Minh · Số <b data-issue="number"></b></span><span class="folio-sec">Phụ trang · Biên niên</span><span>Trang 3</span></div>
+      <div class="sec-head" data-reveal><h2>Biên niên một cuộc đời</h2></div>
+      <p class="sec-deck" data-reveal>Kéo ngang để lật qua những mốc son trong cuộc đời Chủ tịch Hồ Chí Minh.</p>
+      <div class="tl-wrap" data-reveal>
+        <div class="tl-track" id="tlTrack" data-cursor-label="Kéo"></div>
+        <div class="tl-foot">
+          <button class="tl-btn magnetic" id="tlPrev" aria-label="Lùi">←</button>
+          <div class="tl-progress"><i id="tlBar"></i></div>
+          <button class="tl-btn magnetic" id="tlNext" aria-label="Tiến">→</button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ================= SỐ LIỆU ================= -->
-  <section class="stats">
-    <div class="container stats-grid">
-      <div data-reveal><b class="count" data-to="6">0</b><span>chương học phần</span></div>
-      <div data-reveal style="--d:100ms"><b class="count" data-to="79">0</b><span>năm cuộc đời vì nước, vì dân</span></div>
-      <div data-reveal style="--d:200ms"><b class="count" data-to="30">0</b><span>năm bôn ba tìm đường cứu nước</span></div>
-      <div data-reveal style="--d:300ms"><b class="count" data-to="15">0</b><span>tập Hồ Chí Minh Toàn tập</span></div>
-    </div>
-  </section>
-
-  <!-- ================= HỌC PHẦN ================= -->
-  <section id="chapters" class="section paper">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <span class="kicker">Nội dung học phần</span>
-        <h2>Sáu chương · Một hệ thống tư tưởng</h2>
-        <div class="ornament"><i></i><svg><use href="#star"/></svg><i></i></div>
-        <p class="lead">Di chuột lên từng chương để khám phá, nhấp để mở bài làm chi tiết.</p>
-      </div>
-      <div class="chapters-grid" id="chaptersGrid"></div>
-    </div>
-  </section>
-
-  <!-- ================= DÒNG THỜI GIAN ================= -->
-  <section id="timeline" class="section dark">
-    <div class="tl-bg" id="tlBg"></div>
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <span class="kicker">Cơ sở hình thành tư tưởng</span>
-        <h2>Dòng thời gian cuộc đời</h2>
-        <div class="ornament"><i></i><svg><use href="#star"/></svg><i></i></div>
-      </div>
-      <div class="timeline" id="tl">
-        <div class="tl-line"><div class="tl-fill"></div></div>
-        <div id="tlItems"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= LỜI DẠY ================= -->
-  <section id="quotes" class="section paper quotes">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <span class="kicker">Lời Bác dạy</span>
-        <h2>Những lời dạy bất hủ</h2>
-        <div class="ornament"><i></i><svg><use href="#star"/></svg><i></i></div>
-      </div>
-      <div class="quote-stage" id="quoteStage" data-cursor-label="Kéo" data-reveal>
-        <span class="quote-mark" id="quoteMark">“</span>
-        <div class="quote-track" id="quoteTrack"></div>
-      </div>
-      <div class="quote-nav">
-        <button class="q-btn magnetic" id="qPrev" aria-label="Câu trước">←</button>
-        <div class="q-dots" id="qDots"></div>
-        <button class="q-btn magnetic" id="qNext" aria-label="Câu sau">→</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= DỰ ÁN ================= -->
-  <section id="projects" class="section dark">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <span class="kicker">Sản phẩm học tập</span>
-        <h2>Dự án &amp; Hoạt động</h2>
-        <div class="ornament"><i></i><svg><use href="#star"/></svg><i></i></div>
-      </div>
-      <div class="projects-grid" id="projectsGrid"></div>
-    </div>
-  </section>
-
-  <!-- ================= SUY NGẪM ================= -->
-  <section id="reflection" class="section paper reflection">
-    <div class="reveal-layer" id="revealLayer"></div>
-    <div class="container narrow">
-      <div class="section-head" data-reveal>
-        <span class="kicker">Suy ngẫm cá nhân</span>
-        <h2>Học tập và làm theo tư tưởng,<br>đạo đức, phong cách Hồ&nbsp;Chí&nbsp;Minh</h2>
-        <div class="ornament"><i></i><svg><use href="#star"/></svg><i></i></div>
-      </div>
-      <div class="letter" data-reveal>
-        <div class="prose" data-paras="reflection.text" data-ph="Viết suy ngẫm: những thay đổi trong nhận thức, cách vận dụng tư tưởng Hồ Chí Minh vào học tập, rèn luyện và cuộc sống…"></div>
-        <div class="letter-sign">
-          <span>Người viết</span>
-          <b data-field="student.name" data-ph="Họ và tên"></b>
+    <!-- ================= LỜI BÁC ================= -->
+    <section class="page" id="loi-bac">
+      <div class="folio"><span>Tư tưởng Hồ Chí Minh · Số <b data-issue="number"></b></span><span class="folio-sec">Lời Bác</span><span>Trang 4</span></div>
+      <div class="sec-head" data-reveal><h2>Lời Bác dạy</h2></div>
+      <div class="quote-box" data-reveal>
+        <div class="quote-stage" id="quoteStage" data-cursor-label="Kéo">
+          <span class="quote-mark" id="quoteMark">“</span>
+          <div class="quote-track" id="quoteTrack"></div>
+        </div>
+        <div class="quote-nav">
+          <button class="q-btn magnetic" id="qPrev" aria-label="Câu trước">←</button>
+          <div class="q-dots" id="qDots"></div>
+          <button class="q-btn magnetic" id="qNext" aria-label="Câu sau">→</button>
         </div>
       </div>
-      <h3 class="sub-title" data-reveal>Ba bài học rút ra</h3>
-      <div class="lessons" id="lessons"></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ================= TÀI LIỆU ================= -->
-  <section id="references" class="section paper-deep">
-    <div class="container narrow">
-      <div class="section-head" data-reveal>
-        <span class="kicker">Nguồn tham khảo</span>
-        <h2>Tài liệu tham khảo</h2>
-        <div class="ornament"><i></i><svg><use href="#star"/></svg><i></i></div>
+    <!-- ================= PHÓNG SỰ ẢNH ================= -->
+    <section class="page" id="phong-su">
+      <div class="folio"><span>Tư tưởng Hồ Chí Minh · Số <b data-issue="number"></b></span><span class="folio-sec">Phóng sự ảnh</span><span>Trang 5</span></div>
+      <div class="sec-head" data-reveal><h2>Phóng sự ảnh</h2></div>
+      <p class="sec-deck" data-reveal>Những sản phẩm và hoạt động trong quá trình học tập học phần.</p>
+      <div class="photos" id="photos"></div>
+    </section>
+
+    <!-- ================= SUY NGẪM ================= -->
+    <section class="page reflection" id="suy-ngam">
+      <div class="reveal-layer" id="revealLayer"></div>
+      <div class="folio"><span>Tư tưởng Hồ Chí Minh · Số <b data-issue="number"></b></span><span class="folio-sec">Góc suy ngẫm</span><span>Trang 6</span></div>
+      <div class="sec-head" data-reveal><h2>Góc suy ngẫm</h2></div>
+      <div class="reflect-grid">
+        <article class="letter" data-reveal="left">
+          <span class="kicker">Thư bạn đọc</span>
+          <h3 class="letter-title">Học tập và làm theo tư tưởng, đạo đức, phong cách Hồ&nbsp;Chí&nbsp;Minh</h3>
+          <div class="prose" data-paras="reflection.text" data-ph="Viết suy ngẫm: những thay đổi trong nhận thức, cách vận dụng tư tưởng Hồ Chí Minh vào học tập, rèn luyện và cuộc sống…"></div>
+          <div class="letter-sign">
+            <span>Người viết</span>
+            <b data-field="student.name" data-ph="Họ và tên"></b>
+          </div>
+        </article>
+        <aside data-reveal="right">
+          <h3 class="box-title">Ba điều đọng lại</h3>
+          <div class="lessons" id="lessons"></div>
+        </aside>
       </div>
+    </section>
+
+    <!-- ================= TƯ LIỆU ================= -->
+    <section class="page" id="tu-lieu">
+      <div class="folio"><span>Tư tưởng Hồ Chí Minh · Số <b data-issue="number"></b></span><span class="folio-sec">Tư liệu</span><span>Trang 7</span></div>
+      <div class="sec-head" data-reveal><h2>Tư liệu tham khảo</h2></div>
       <ol class="refs" id="refs"></ol>
-    </div>
-  </section>
+    </section>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <svg class="footer-star"><use href="#star"/></svg>
-      <p class="footer-motto">“Học để làm việc, làm người, làm cán bộ.”</p>
-      <p class="footer-meta">
-        Portfolio học phần Tư tưởng Hồ Chí Minh ·
-        <span data-field="student.name" data-ph="Họ và tên"></span> ·
-        <span data-field="student.semester" data-ph="Học kỳ"></span>
-      </p>
-      <a href="#home" class="btn btn-ghost magnetic to-top"><span>Về đầu trang ↑</span></a>
-    </div>
-  </footer>
+    <!-- ================= THÔNG TIN ẤN PHẨM ================= -->
+    <footer class="colophon">
+      <div class="colo-grid">
+        <div>
+          <p class="colo-title"><svg><use href="#star"/></svg>Tư tưởng Hồ Chí Minh</p>
+          <p class="colo-motto">“Không có gì quý hơn độc lập, tự do.”</p>
+        </div>
+        <div class="colo-info">
+          <p>Chịu trách nhiệm nội dung: <b data-field="student.name" data-ph="Họ và tên"></b></p>
+          <p>Giảng viên hướng dẫn: <b data-field="student.lecturer" data-ph="Giảng viên"></b></p>
+          <p>Lớp: <b data-field="student.class" data-ph="Lớp"></b> · <b data-field="student.school" data-ph="Trường"></b></p>
+        </div>
+        <div class="colo-right">
+          <p>Ấn phẩm học tập · Lưu hành nội bộ</p>
+          <p>Số <b data-issue="number"></b> · <span data-issue="place"></span></p>
+          <a href="#top" class="btn btn-ghost magnetic">Về đầu trang ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
 
-  <!-- ================= MODAL CHƯƠNG ================= -->
+  <!-- ================= TOÀN VĂN CHUYÊN ĐỀ ================= -->
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
     <div class="modal-backdrop" data-close></div>
     <div class="modal-panel">
@@ -232,6 +262,7 @@
         <span class="m-num" id="mNum"></span>
         <span class="m-label" id="mLabel"></span>
         <h3 id="mTitle"></h3>
+        <p class="m-byline">Bài: <b data-field="student.name" data-ph="Họ và tên"></b></p>
       </div>
       <div class="tabs" role="tablist">
         <button class="tab active" data-tab="summary" role="tab">Tóm tắt kiến thức</button>
@@ -242,8 +273,8 @@
       <div class="tab-panel prose" data-panel="essay"></div>
       <div class="tab-panel prose" data-panel="practice"></div>
       <div class="modal-foot">
-        <button class="m-nav" id="mPrev">← Chương trước</button>
-        <button class="m-nav" id="mNext">Chương sau →</button>
+        <button class="m-nav" id="mPrev">← Chuyên đề trước</button>
+        <button class="m-nav" id="mNext">Chuyên đề sau →</button>
       </div>
     </div>
   </div>
