@@ -967,3 +967,10 @@ tbody tr:hover { background: rgba(212, 167, 58, .1); }
   .sol { padding: 26px 20px; }
   .kv li { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* Trong cửa sổ đọc: khung chưa có ảnh thì ẩn hẳn, chữ chiếm toàn bộ bề ngang */
+.m-intro .img-slot.empty, .story .img-slot.empty { display: none; }
+.m-intro:has(.img-slot.empty), .story:has(.img-slot.empty) { grid-template-columns: 1fr; }
+
+/* Thẻ luận điểm thường: ảnh đầu thẻ, cùng tỉ lệ cho mọi thẻ */
+.chapter:not(.featured) > .img-slot { margin: 0 0 18px; }

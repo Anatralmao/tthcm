@@ -120,7 +120,7 @@
   $('#points').innerHTML = points.map((p, i) => `
     <article class="chapter${i === 0 ? ' featured' : ''}" data-spot data-index="${i}" data-cursor-label="Đọc" tabindex="0" role="button" aria-label="Đọc luận điểm ${p.num}" data-reveal style="--d:${(i % 3) * 90}ms">
       <span class="num">${p.num}</span>
-      ${i === 0 ? slot(p.image, p.hint, 'r169') : ''}
+      ${slot(p.image, p.hint, 'r169')}
       <span class="kicker">Luận điểm ${p.num}</span>
       <h3><span>${p.title}</span></h3>
       <p>${p.card}</p>

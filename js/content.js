@@ -34,7 +34,7 @@ window.NOI_DUNG = {
     ],
     caption: '“Nếu dân đói, Đảng và Chính phủ có lỗi.”',
     image: 'assets/images/trang-nhat.jpg',
-    hint: 'Chủ tịch Hồ Chí Minh thăm đồng ruộng, hỏi han đời sống nông dân'
+    hint: 'Chủ tịch Hồ Chí Minh thăm hỏi bà con nông dân trên cánh đồng lúa'
   },
 
   sideQuote: '“Tăng gia là tay phải của hạnh phúc, tiết kiệm là tay trái của hạnh phúc.”',
@@ -59,7 +59,7 @@ window.NOI_DUNG = {
       ],
       text: 'Sau hơn 80 năm thuộc địa, hơn 90% dân số không biết chữ; kho bạc chỉ có khoảng 1,2 triệu đồng (hơn một nửa là tiền rách); khoảng 50% ruộng đất bỏ hoang. Sau 1954, miền Bắc vừa khôi phục kinh tế vừa làm hậu phương cho miền Nam.',
       image: 'assets/images/boi-canh-1945.jpg',
-      hint: 'Tư liệu về nạn đói và chính quyền non trẻ năm 1945'
+      hint: 'Nạn đói năm Ất Dậu 1945 (ảnh: Võ An Ninh)'
     },
     theory: [
       { title: 'Chủ nghĩa Mác – Lênin', text: 'Quan hệ sản xuất phù hợp với lực lượng sản xuất; kế thừa Chính sách kinh tế mới (NEP) của Lênin.' },
@@ -78,7 +78,7 @@ window.NOI_DUNG = {
       card: 'Xây dựng nền tảng vật chất – kỹ thuật là nhiệm vụ chủ chốt, lâu dài.',
       quote: '“Nhiệm vụ quan trọng nhất của chúng ta là phải xây dựng nền tảng vật chất và kỹ thuật của chủ nghĩa xã hội… xây dựng là nhiệm vụ chủ chốt và lâu dài.”',
       image: 'assets/images/luan-diem-1.jpg',
-      hint: 'Công trình, nhà máy thời kỳ công nghiệp hóa',
+      hint: 'Công nhân trong nhà máy thời kỳ xây dựng công nghiệp ở miền Bắc',
       knowledge: [
         'Nước ta đi lên chủ nghĩa xã hội từ nông nghiệp lạc hậu, không qua giai đoạn tư bản chủ nghĩa nên chưa có cơ sở vật chất – kỹ thuật hiện đại: giải phóng và phát triển lực lượng sản xuất là yêu cầu sống còn.',
         'Cải tạo nền kinh tế cũ chỉ là bước mở đường; xây dựng nền kinh tế mới mới là nhiệm vụ trung tâm, đòi hỏi công nghiệp hóa, đưa máy móc vào cả công nghiệp lẫn nông nghiệp.',
@@ -106,7 +106,7 @@ window.NOI_DUNG = {
       card: 'Phát triển cân đối công – nông, củng cố liên minh công – nông.',
       quote: '“Nền kinh tế xã hội chủ nghĩa có hai chân là công nghiệp và nông nghiệp… hai chân không đều nhau, không thể bước mạnh được.”',
       image: 'assets/images/luan-diem-2.jpg',
-      hint: 'Cánh đồng lúa bên khu công nghiệp',
+      hint: 'Nông dân cấy lúa trên đồng ruộng',
       knowledge: [
         'Cơ cấu hợp lý gồm cơ cấu ngành, thành phần kinh tế và vùng lãnh thổ; công nghiệp và nông nghiệp là hai ngành sản xuất vật chất làm xương sống.',
         'Không rập khuôn việc ưu tiên công nghiệp nặng bằng mọi giá: nông nghiệp là mặt trận hàng đầu (lương thực, nguyên liệu, xuất khẩu tích lũy vốn, thị trường cho công nghiệp).',
@@ -135,7 +135,7 @@ window.NOI_DUNG = {
       card: '4 hình thức sở hữu, 5 thành phần kinh tế (A–E) trong thời kỳ quá độ.',
       quote: '“Trong năm loại ấy, loại A là kinh tế lãnh đạo và phát triển mau hơn cả.”',
       image: 'assets/images/luan-diem-3.jpg',
-      hint: 'Doanh nghiệp, hợp tác xã, hộ kinh doanh cùng phát triển',
+      hint: 'Bác Hồ thăm đồng ruộng, cùng bà con xem máy nông nghiệp',
       knowledge: [
         'Vận dụng sáng tạo NEP của Lênin: do lực lượng sản xuất còn thấp, không đồng đều nên tất yếu tồn tại đan xen nhiều hình thức sở hữu.',
         'Bốn hình thức sở hữu: của Nhà nước (toàn dân); của hợp tác xã (tập thể); của người lao động riêng lẻ; một ít tư liệu sản xuất của nhà tư bản.',
@@ -164,7 +164,7 @@ window.NOI_DUNG = {
       card: '“Tay phải” tăng gia, “tay trái” tiết kiệm của hạnh phúc.',
       quote: '“Tăng gia là tay phải của hạnh phúc, tiết kiệm là tay trái của hạnh phúc.”',
       image: 'assets/images/luan-diem-4.jpg',
-      hint: 'Phong trào tăng gia sản xuất, “Tấc đất tấc vàng”',
+      hint: 'Bác Hồ thăm hỏi bà con nông dân trong mùa gặt, cổ vũ tăng gia sản xuất',
       knowledge: [
         'Tăng gia: mở rộng quy mô, nâng năng suất, chất lượng, hiệu quả; không có tăng gia thì không có tích lũy.',
         'Tiết kiệm: không phải bủn xỉn mà là dùng tối ưu vật tư, tiền vốn, thời gian, sức lao động, từ sản xuất đến tiêu dùng.',
@@ -201,7 +201,7 @@ window.NOI_DUNG = {
       card: 'Kẻ thù nằm trong bộ máy, nguy hiểm không kém giặc ngoại xâm.',
       quote: '“Lãng phí tuy không lấy của công đút túi, song kết quả cũng rất tai hại cho nhân dân, cho Chính phủ. Có khi tai hại hơn nạn tham ô.”',
       image: 'assets/images/luan-diem-5.jpg',
-      hint: 'Tranh cổ động chống tham ô, lãng phí, quan liêu',
+      hint: 'Vận dụng tư tưởng Hồ Chí Minh trong phòng, chống tham nhũng, tiêu cực',
       knowledge: [
         'Tham ô: chiếm đoạt, trục lợi tài sản công; là sự tha hóa về đạo đức công vụ và kỷ luật tài chính.',
         'Lãng phí: làm thất thoát, dùng kém hiệu quả tiền của, thời gian, công sức, cơ hội, kể cả do làm cẩu thả, đầu tư dàn trải.',
@@ -320,7 +320,7 @@ window.NOI_DUNG = {
         ['Phát triển công nghiệp hỗ trợ', 'đầu tư linh kiện, nguyên vật liệu đầu vào để giảm nhập siêu nguyên phụ liệu.']
       ],
       image: 'assets/images/giai-phap-1.jpg',
-      hint: 'Dây chuyền sản xuất của doanh nghiệp Việt Nam'
+      hint: 'Dây chuyền sản xuất điện tử hiện đại của doanh nghiệp Việt Nam'
     },
     {
       title: 'Nâng tầm công – nông nghiệp hiện đại, bền vững',
@@ -332,7 +332,7 @@ window.NOI_DUNG = {
         ['Gắn kết “4 nhà”', '(Nhà nước – Nhà nông – Nhà khoa học – Doanh nghiệp) để ổn định đầu ra, giúp nông dân làm chủ công nghệ.']
       ],
       image: 'assets/images/giai-phap-2.jpg',
-      hint: 'Nông nghiệp công nghệ cao, nhà kính, máy móc trên đồng ruộng'
+      hint: 'Nông nghiệp công nghệ cao: nhà kính, tưới tự động, điều khiển bằng máy tính bảng'
     },
     {
       title: 'Hoàn thiện thể chế kinh tế thị trường định hướng XHCN',
@@ -344,7 +344,7 @@ window.NOI_DUNG = {
         ['Nâng cao đạo đức công vụ', 'bảo vệ người dám nghĩ, dám làm theo tinh thần “cần, kiệm, liêm, chính, chí công vô tư”.']
       ],
       image: 'assets/images/giai-phap-3.jpg',
-      hint: 'Bộ phận một cửa, cán bộ phục vụ người dân'
+      hint: 'Bộ phận một cửa: cán bộ tiếp nhận, giải quyết thủ tục cho người dân'
     },
     {
       title: 'Chuyển đổi số gắn với tiết kiệm, chống lãng phí',
@@ -356,7 +356,7 @@ window.NOI_DUNG = {
         ['Xây dựng văn hóa tiết kiệm', 'nghiêm kỷ luật tài chính, thu hồi dự án treo, đất bỏ hoang; coi tiết kiệm là chuẩn mực đạo đức trong quản lý và tiêu dùng.']
       ],
       image: 'assets/images/giai-phap-4.jpg',
-      hint: 'Dịch vụ công trực tuyến, Chính phủ số'
+      hint: 'Người dân tra cứu thủ tục hành chính trên máy tra cứu tự động'
     }
   ],
 
